@@ -1,0 +1,23 @@
+﻿=== Rolling Update Test (Test I) ===
+Before:
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-6bc448575d-8szq2   1/1     Running   0          3m56s
+flask-app-6bc448575d-jhfkr   1/1     Running   0          63s
+
+Command: kubectl rollout restart deployment/flask-app -n faralpha
+deployment.apps/flask-app restarted
+Waiting for deployment "flask-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "flask-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "flask-app" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "flask-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "flask-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "flask-app" rollout to finish: 1 old replicas are pending termination...
+deployment "flask-app" successfully rolled out
+
+After:
+NAME                         READY   STATUS        RESTARTS   AGE
+flask-app-6bc448575d-jhfkr   1/1     Terminating   0          77s
+flask-app-6f79f8c99f-7cfg7   1/1     Running       0          14s
+flask-app-6f79f8c99f-tmbl6   1/1     Running       0          7s
+
+GET / after rolling update -> HTTP 200: Welcome to the Flask app! The current time is: 2026-12-29 15:12:19.726764

@@ -1,0 +1,14 @@
+﻿=== Accessible URL via minikube service ===
+http://127.0.0.1:55533
+
+=== Smoke Test Output ===
+==> Running smoke tests against http://127.0.0.1:55533
+[PASS] GET / -> 200: Welcome to the Flask app! The current time is: 2026-12-29 15:11:35.366457
+[PASS] GET /healthz -> 200, GET /readyz -> 200
+[PASS] POST /data -> 201: {"status":"Data inserted"}
+
+[PASS] GET /data -> 200 (found smoke-25e3eb12, _id excluded)
+
+=== Negative Validation Checks ===
+POST /data with invalid JSON -> HTTP 400
+POST /data with JSON array -> HTTP 400

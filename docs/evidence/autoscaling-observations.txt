@@ -1,0 +1,330 @@
+﻿=== Initial HPA State ===
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         2          15m
+
+=== Running bounded load test (24 concurrent threads for 180s, cooldown 330s) ===
+==> Verifying Metrics Server...
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+minikube   414m         5%       1224Mi          15%         
+NAME        CPU(cores)   MEMORY(bytes)   
+mongodb-0   155m         148Mi           
+==> Starting bounded in-cluster load generator (24 threads for 180s)...
+
+--- Load Observation #1 (20:53:45) ---
+NAME        REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: <unknown>/70%   2         5         2          15m
+NAME        CPU(cores)   MEMORY(bytes)   
+mongodb-0   155m         148Mi           
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          50s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          28s
+
+--- Load Observation #2 (20:54:02) ---
+NAME        REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: <unknown>/70%   2         5         2          15m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             494m         27Mi            
+flask-app-7b55c6bcd9-6w6hj   118m         71Mi            
+flask-app-7b55c6bcd9-9kc85   223m         71Mi            
+mongodb-0                    113m         174Mi           
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          67s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          45s
+
+--- Load Observation #3 (20:54:19) ---
+NAME        REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: <unknown>/70%   2         5         2          16m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             494m         27Mi            
+flask-app-7b55c6bcd9-6w6hj   118m         71Mi            
+flask-app-7b55c6bcd9-9kc85   223m         71Mi            
+mongodb-0                    113m         174Mi           
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          84s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          62s
+
+--- Load Observation #4 (20:54:36) ---
+NAME        REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: <unknown>/70%   2         5         2          16m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             494m         27Mi            
+flask-app-7b55c6bcd9-6w6hj   118m         71Mi            
+flask-app-7b55c6bcd9-9kc85   223m         71Mi            
+mongodb-0                    113m         174Mi           
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          100s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          78s
+
+--- Load Observation #5 (20:54:52) ---
+NAME        REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: <unknown>/70%   2         5         2          16m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             439m         28Mi            
+flask-app-7b55c6bcd9-6w6hj   217m         70Mi            
+flask-app-7b55c6bcd9-9kc85   223m         70Mi            
+mongodb-0                    222m         80Mi            
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          117s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          95s
+
+--- Load Observation #6 (20:55:09) ---
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 110%/70%   2         5         2          16m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             439m         28Mi            
+flask-app-7b55c6bcd9-6w6hj   217m         70Mi            
+flask-app-7b55c6bcd9-9kc85   223m         70Mi            
+mongodb-0                    222m         80Mi            
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          2m16s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          114s
+flask-app-7b55c6bcd9-g9whj   0/1     Running   0          14s
+flask-app-7b55c6bcd9-x2lbq   0/1     Running   0          14s
+
+--- Load Observation #7 (20:55:28) ---
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 110%/70%   2         5         4          17m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             439m         28Mi            
+flask-app-7b55c6bcd9-6w6hj   217m         70Mi            
+flask-app-7b55c6bcd9-9kc85   223m         70Mi            
+mongodb-0                    222m         80Mi            
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          2m33s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          2m11s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          31s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          31s
+
+--- Load Observation #8 (20:55:46) ---
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 110%/70%   2         5         4          17m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             439m         28Mi            
+flask-app-7b55c6bcd9-6w6hj   217m         70Mi            
+flask-app-7b55c6bcd9-9kc85   223m         70Mi            
+mongodb-0                    222m         80Mi            
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          2m51s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          2m29s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          49s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          49s
+
+--- Load Observation #9 (20:56:03) ---
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 68%/70%   2         5         4          17m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             338m         27Mi            
+flask-app-7b55c6bcd9-6w6hj   143m         74Mi            
+flask-app-7b55c6bcd9-9kc85   131m         74Mi            
+flask-app-7b55c6bcd9-g9whj   200m         71Mi            
+flask-app-7b55c6bcd9-x2lbq   205m         70Mi            
+mongodb-0                    242m         146Mi           
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          3m8s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          2m46s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          66s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          66s
+
+--- Load Observation #10 (20:56:20) ---
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 68%/70%   2         5         4          18m
+NAME                         CPU(cores)   MEMORY(bytes)   
+faralpha-loadgen             338m         27Mi            
+flask-app-7b55c6bcd9-6w6hj   143m         74Mi            
+flask-app-7b55c6bcd9-9kc85   131m         74Mi            
+flask-app-7b55c6bcd9-g9whj   200m         71Mi            
+flask-app-7b55c6bcd9-x2lbq   205m         70Mi            
+mongodb-0                    242m         146Mi           
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          3m25s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          3m3s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          83s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          83s
+
+--- Load Observation #11 (20:56:37) ---
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 68%/70%   2         5         4          18m
+NAME                         CPU(cores)   MEMORY(bytes)   
+flask-app-7b55c6bcd9-6w6hj   143m         74Mi            
+flask-app-7b55c6bcd9-9kc85   131m         74Mi            
+flask-app-7b55c6bcd9-g9whj   200m         71Mi            
+flask-app-7b55c6bcd9-x2lbq   205m         70Mi            
+mongodb-0                    242m         146Mi           
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          3m41s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          3m19s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          99s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          99s
+
+--- Load Observation #12 (20:56:53) ---
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 68%/70%   2         5         4          18m
+NAME                         CPU(cores)   MEMORY(bytes)   
+flask-app-7b55c6bcd9-6w6hj   79m          74Mi            
+flask-app-7b55c6bcd9-9kc85   75m          75Mi            
+flask-app-7b55c6bcd9-g9whj   83m          70Mi            
+flask-app-7b55c6bcd9-x2lbq   95m          70Mi            
+mongodb-0                    253m         83Mi            
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          3m58s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          3m36s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          116s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          116s
+
+--- Load Observation #13 (20:57:10) ---
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 41%/70%   2         5         4          19m
+NAME                         CPU(cores)   MEMORY(bytes)   
+flask-app-7b55c6bcd9-6w6hj   79m          74Mi            
+flask-app-7b55c6bcd9-9kc85   75m          75Mi            
+flask-app-7b55c6bcd9-g9whj   83m          70Mi            
+flask-app-7b55c6bcd9-x2lbq   95m          70Mi            
+mongodb-0                    253m         83Mi            
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          4m18s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          3m56s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          2m16s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          2m16s
+
+--- Load Observation #14 (20:57:30) ---
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 41%/70%   2         5         4          19m
+NAME                         CPU(cores)   MEMORY(bytes)   
+flask-app-7b55c6bcd9-6w6hj   79m          74Mi            
+flask-app-7b55c6bcd9-9kc85   75m          75Mi            
+flask-app-7b55c6bcd9-g9whj   83m          70Mi            
+flask-app-7b55c6bcd9-x2lbq   95m          70Mi            
+mongodb-0                    253m         83Mi            
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          4m35s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          4m13s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          2m33s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          2m33s
+
+==> Cleaning up load-generator pod...
+==> Observing downscaling window (up to 330s)...
+
+--- Cooldown Observation #1 (20:58:03) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 2%/70%   2         5         4          19m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          5m6s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          4m44s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          3m4s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          3m4s
+
+--- Cooldown Observation #2 (20:58:34) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 2%/70%   2         5         4          20m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          5m37s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          5m15s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          3m35s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          3m35s
+
+--- Cooldown Observation #3 (20:59:05) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         4          20m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          6m8s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          5m46s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          4m6s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          4m6s
+
+--- Cooldown Observation #4 (20:59:35) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         4          21m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          6m39s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          6m17s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          4m37s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          4m37s
+
+--- Cooldown Observation #5 (21:00:06) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         4          21m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          7m10s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          6m48s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          5m8s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          5m8s
+
+--- Cooldown Observation #6 (21:00:37) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         4          22m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          7m42s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          7m20s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          5m40s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          5m40s
+
+--- Cooldown Observation #7 (21:01:09) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 3%/70%   2         5         4          22m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          8m13s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          7m51s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          6m11s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          6m11s
+
+--- Cooldown Observation #8 (21:01:40) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 3%/70%   2         5         4          23m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          8m44s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          8m22s
+flask-app-7b55c6bcd9-g9whj   1/1     Running   0          6m42s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          6m42s
+
+--- Cooldown Observation #9 (21:02:11) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         3          24m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          9m15s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          8m53s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          7m13s
+
+--- Cooldown Observation #10 (21:02:42) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 1%/70%   2         5         3          24m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          9m46s
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          9m24s
+flask-app-7b55c6bcd9-x2lbq   1/1     Running   0          7m44s
+
+--- Cooldown Observation #11 (21:03:13) ---
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+flask-hpa   Deployment/flask-app   cpu: 2%/70%   2         5         2          25m
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          10m
+flask-app-7b55c6bcd9-9kc85   1/1     Running   0          9m56s
+
+=== Final HPA Describe (including scaling events) ===
+Name:                                                  flask-hpa
+Namespace:                                             faralpha
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Tue, 29 Dec 2026 20:38:11 +0530
+Reference:                                             Deployment/flask-app
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  2% (4m) / 70%
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count
+  ScaledToZero    False   NotScaledToZero   the HPA controller did not scale the workload to zero
+Events:
+  Type     Reason                        Age                  From                       Message
+  ----     ------                        ----                 ----                       -------
+  Warning  FailedComputeMetricsReplicas  21m (x9 over 24m)    horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedGetResourceMetric       20m (x12 over 24m)   horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedGetResourceMetric       9m48s (x6 over 25m)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  9m48s (x6 over 25m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             8m17s                horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             88s                  horizontal-pod-autoscaler  New size: 3; reason: All metrics below target
+  Normal   SuccessfulRescale             28s                  horizontal-pod-autoscaler  New size: 2; reason: All metrics below target

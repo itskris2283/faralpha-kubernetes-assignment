@@ -1,0 +1,7 @@
+﻿=== MongoDB Authentication & Least-Privilege Test (executed from flask-app-6bc448575d-7lsz5) ===
+[PASS] Unauthenticated read rejected: code=13, msg=Command find requires authentication
+[PASS] Invalid credentials rejected: code=18, msg=Authentication failed.
+[PASS] Valid app user ping on flask_db: {'ok': 1.0}
+[INFO] Authenticated roles: [{'role': 'readWrite', 'db': 'flask_db'}]
+[PASS] Write to unauthorized database (other_db) rejected: code=13, msg=not authorized on other_db to execute command { insert: "test", ordered: true, lsid: { id: UUID("f3d7061b-974a-41ce-9d9e-7e4eadbf9201") }, $db: "other_db" }
+[PASS] Privileged admin command (usersInfo) rejected: code=13, msg=not authorized on admin to execute command { usersInfo: 1, lsid: { id: UUID("f3d7061b-974a-41ce-9d9e-7e4eadbf9201") }, $db: "admin" }

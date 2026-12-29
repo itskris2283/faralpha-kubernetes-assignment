@@ -1,0 +1,6 @@
+﻿=== DNS resolution & authenticated ping from pod: flask-app-6bc448575d-7lsz5 ===
+mongodb -> 10.108.142.108
+mongodb.faralpha -> 10.108.142.108
+mongodb.faralpha.svc.cluster.local -> 10.108.142.108
+mongodb-0.mongodb-headless.faralpha.svc.cluster.local -> 10.244.0.4
+Authenticated flask_db ping: {'ok': 1.0}

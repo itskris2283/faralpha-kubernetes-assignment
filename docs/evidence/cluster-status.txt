@@ -1,0 +1,28 @@
+﻿=== minikube status ===
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+
+=== kubectl get nodes -o wide ===
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+minikube   Ready    control-plane   45m   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+=== kubectl get pods -n kube-system ===
+NAME                               READY   STATUS    RESTARTS   AGE
+coredns-559f6c778d-wlt57           1/1     Running   0          44m
+etcd-minikube                      1/1     Running   0          45m
+kindnet-bzlrj                      1/1     Running   0          44m
+kube-apiserver-minikube            1/1     Running   0          45m
+kube-controller-manager-minikube   1/1     Running   0          45m
+kube-proxy-jpdzq                   1/1     Running   0          44m
+kube-scheduler-minikube            1/1     Running   0          45m
+metrics-server-768f9f6999-k65cq    1/1     Running   0          40m
+storage-provisioner                1/1     Running   0          44m
+
+=== kubectl top nodes ===
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+minikube   537m         6%       1241Mi          15%         

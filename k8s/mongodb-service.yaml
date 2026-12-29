@@ -1,0 +1,33 @@
+# Governing headless Service for StatefulSet stable network identity
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-headless
+  namespace: faralpha
+  labels:
+    app: mongodb
+spec:
+  clusterIP: None
+  selector:
+    app: mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: 27017
+---
+# Internal ClusterIP Service used by Flask (mongodb.faralpha.svc.cluster.local)
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: faralpha
+  labels:
+    app: mongodb
+spec:
+  type: ClusterIP
+  selector:
+    app: mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: 27017

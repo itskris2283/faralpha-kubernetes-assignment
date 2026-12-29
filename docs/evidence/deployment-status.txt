@@ -1,0 +1,20 @@
+﻿=== kubectl get deployments,statefulsets,pods,hpa -n faralpha -o wide ===
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                 SELECTOR
+deployment.apps/flask-app   2/2     2            2           25m   flask-app    faralpha-flask:1.0.0   app=flask-app
+
+NAME                       READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/mongodb   1/1     27m   mongodb      mongo:7.0
+
+NAME                             READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/flask-app-7b55c6bcd9-6w6hj   1/1     Running   0          10m   10.244.0.13   minikube   <none>           <none>
+pod/flask-app-7b55c6bcd9-9kc85   1/1     Running   0          10m   10.244.0.15   minikube   <none>           <none>
+pod/mongodb-0                    1/1     Running   0          10m   10.244.0.14   minikube   <none>           <none>
+
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask-hpa   Deployment/flask-app   cpu: 2%/70%   2         5         2          25m
+
+=== kubectl top pods -n faralpha ===
+NAME                         CPU(cores)   MEMORY(bytes)   
+flask-app-7b55c6bcd9-6w6hj   4m           74Mi            
+flask-app-7b55c6bcd9-9kc85   4m           74Mi            
+mongodb-0                    162m         82Mi            

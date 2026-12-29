@@ -1,0 +1,11 @@
+﻿=== Resource requests and limits (Flask & MongoDB) ===
+NAME                         REQ_CPU   REQ_MEM   LIM_CPU   LIM_MEM
+flask-app-7b55c6bcd9-6w6hj   200m      250M      500m      500M
+flask-app-7b55c6bcd9-9kc85   200m      250M      500m      500M
+mongodb-0                    200m      250M      500m      500M
+
+=== Actual pod usage (kubectl top pods -n faralpha) ===
+NAME                         CPU(cores)   MEMORY(bytes)   
+flask-app-7b55c6bcd9-6w6hj   4m           74Mi            
+flask-app-7b55c6bcd9-9kc85   4m           74Mi            
+mongodb-0                    162m         82Mi            

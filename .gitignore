@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+k8s/secret.yaml
+k8s/*secret*.yaml
+!k8s/secret.example.yaml
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

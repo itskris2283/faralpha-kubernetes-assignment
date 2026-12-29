@@ -1,0 +1,14 @@
+﻿=== Flask Self-Healing Test ===
+Pods before deletion:
+NAME                         READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+flask-app-6bc448575d-7lsz5   1/1     Running   0          2m52s   10.244.0.5   minikube   <none>           <none>
+flask-app-6bc448575d-8szq2   1/1     Running   0          2m52s   10.244.0.6   minikube   <none>           <none>
+
+Deleted pod: flask-app-6bc448575d-7lsz5 (pod "flask-app-6bc448575d-7lsz5" deleted from faralpha namespace)
+
+Pods after replacement:
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+flask-app-6bc448575d-8szq2   1/1     Running   0          3m    10.244.0.6   minikube   <none>           <none>
+flask-app-6bc448575d-jhfkr   1/1     Running   0          7s    10.244.0.8   minikube   <none>           <none>
+
+GET / after self-healing -> HTTP 200: Welcome to the Flask app! The current time is: 2026-12-29 15:11:09.406717

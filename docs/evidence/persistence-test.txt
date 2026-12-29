@@ -1,0 +1,21 @@
+﻿=== MongoDB Persistence Test ===
+==> Inserting unique persistence test record (persist-5c4a8755)...
+==> Deleting MongoDB pod (mongodb-0) while keeping PVC/PV intact...
+pod "mongodb-0" deleted from faralpha namespace
+==> Waiting for StatefulSet to recreate mongodb-0...
+pod/mongodb-0 condition met
+==> Waiting for Flask pods to report Ready against recreated MongoDB...
+pod/flask-app-6bc448575d-8szq2 condition met
+pod/flask-app-6bc448575d-jhfkr condition met
+==> Querying GET /data to confirm record survived...
+[PASS] Persistence verified: record 'persist-5c4a8755' survived pod recreation.
+
+=== GET /data Sample After Recreation ===
+[{"sampleKey":"sampleValue","testId":"smoke-c3c0af6d"},{"note":"survives-pod-delete","persistenceTestId":"persist-84944c15"},{"sampleKey":"sampleValue","testId":"smoke-25e3eb12"},{"note":"survives-pod-delete","persistenceTestId":"persist-5c4a8755"}]
+
+
+=== PVC/PV Status After Recreation ===
+NAME          STATUS   VOLUME                CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mongodb-pvc   Bound    faralpha-mongodb-pv   1Gi        RWO            manual         <unset>                 5m42s
+NAME                  CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                  STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+faralpha-mongodb-pv   1Gi        RWO            Retain           Bound    faralpha/mongodb-pvc   manual         <unset>                          5m43s

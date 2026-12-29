@@ -1,0 +1,10 @@
+﻿=== kubectl get svc,endpoints -n faralpha -o wide ===
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/flask-service      NodePort    10.110.159.194   <none>        5000:30080/TCP   25m   app=flask-app
+service/mongodb            ClusterIP   10.108.142.108   <none>        27017/TCP        27m   app=mongodb
+service/mongodb-headless   ClusterIP   None             <none>        27017/TCP        27m   app=mongodb
+
+NAME                         ENDPOINTS                           AGE
+endpoints/flask-service      10.244.0.13:5000,10.244.0.15:5000   25m
+endpoints/mongodb            10.244.0.14:27017                   27m
+endpoints/mongodb-headless   10.244.0.14:27017                   27m
