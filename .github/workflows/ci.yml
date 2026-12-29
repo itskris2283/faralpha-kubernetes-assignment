@@ -30,7 +30,7 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt pyyaml
 
       - name: Run unit tests
-        run: pytest -v tests/
+        run: python -m pytest -v tests/
 
       - name: Validate Kubernetes YAML syntax
         run: |

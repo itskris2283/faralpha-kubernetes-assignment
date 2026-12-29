@@ -1,7 +1,10 @@
+from pathlib import Path
+import sys
 from unittest.mock import MagicMock
 import pytest
 from pymongo.errors import PyMongoError
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import app as flask_module
 
 
